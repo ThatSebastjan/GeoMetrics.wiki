@@ -45,5 +45,45 @@ Potek urejanja profila:
 
 4. Spremembe shranimo s **Save changes**
 
+# 2. Ocena tveganja
+
+## 2.1 Osnovna ocena tveganja
+
+Postopek izračuna ocene:
+
+1. V stranski vrstici pritisnemo na **Asess**, in potem **Assessment**
+
+2. Povečamo pogled na zemljevidu in izberemo želeno parcelo ali v iskanje vnesemo naslov oz. številko parcele in jo od tam izberemo.
+
+3. Za izbrano parcelo se izvede ocena tveganja. Ocene tveganja se nahajajo v zavhiku na dnu strani, za podrobnosti pritisnemo **⇡**
+
+## 2.2 Filtriranje parcel
+
+Postopek filtriranja parcel (Smart Select):
+
+1. V stranski vrstici pritisnemo na **Smart Select**
+
+2. Na zemljevidu z levim klikov označimo točke, ki omejujejo točke za filtriranje parcel.
+
+3. Ko točke povežemo v večkotnik se odpre okno kjer nastavimo parametre za filtriranje.
+
+4. Počakamo da se izvede proces filtriranja
+
+5. Izbrane parcele se obrobijo v različnih barvah in so označene na zemljevidu.
+
+## 2.3 Primerjava parcel
+
+proces primerjave parcel (Side by side):
+
+1. V stranski vrstici pritisnemo na **Side By Side**
+
+2. Povečamo pogled na zemljevidu in izberemo želeno parcelo z desnim klikom in izberemo **Add to comparison**
+
+3. Proces ponovimo še z drugo parcelo le da tokrat pritisnemo **Compare with selected**
+
+4. Počakamo na izračun ocene tveganja in parceli med seboj primerjamo
+
+
+
 
 
