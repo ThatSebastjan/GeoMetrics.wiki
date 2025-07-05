@@ -24,3 +24,27 @@ Naša rešitev sestoji iz: **(TODO VSE TEHNOLOGIJE NASTEJ)**
 * Posamezniki oziroma nepremičninski razvijalci lahko s pomočjo funkcij **Risk Lens** in **Smart Select** hitro najdejo območje, ki ustreza njihovim željam in potrebam.
 
 * Omogoča uporabnikom, da dve parceli med seboj primerjajo s funkcijo **Side By Side**
+
+## Katere so funkcionalne zahteve projekta?
+
+### Ključne funkcionalnosti naše rešitve so:
+* izračun ocene tveganja za zemljišče na podlagi podatkov iz podatkovne baze,
+* iskanje optimalnih parcel na podlagi nastavljenih parametrov,
+* prikaz ogroženih območij na zeljevidu s heatmap-om,
+* prijava uporabnika in shranjevanje ter deljenje povzetkov ocen tveganja,
+* namizna aplikacija za scraping in manipulacijo podatkovne baze
+* možnost izvažanja podrobih povzetkov v obliki pdf dokumenta.
+
+### Sistemske zahteve
+
+* Operacijski sistem:
+  * Linux
+  * MacOS
+  * Windows
+
+* Zahtevana programska oprema:
+  * Docker
+  * Docker Compose
+
+* Minimalni 
+
