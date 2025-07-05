@@ -73,7 +73,7 @@ Postopek filtriranja parcel (Smart Select):
 
 ## 2.3 Primerjava parcel
 
-proces primerjave parcel (Side by side):
+Proces primerjave parcel (Side by side):
 
 1. V stranski vrstici pritisnemo na **Side By Side**
 
