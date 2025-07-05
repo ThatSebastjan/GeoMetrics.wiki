@@ -55,7 +55,7 @@ Postopek izračuna ocene:
 
 3. Za izbrano parcelo se izvede ocena tveganja. Ocene tveganja se nahajajo v zavhiku na dnu strani, za podrobnosti pritisnemo **⇡**
 
-# 3 Filtriranje parcel
+# 3. Filtriranje parcel
 
 Postopek filtriranja parcel (Smart Select):
 
