@@ -51,4 +51,4 @@ Naša rešitev sestoji iz: **(TODO VSE TEHNOLOGIJE NASTEJ)**
   * RAM: 4 GB ali več
   * Disk: 10 GB ali več
 
-Za vzpostavitev je potrebna tudi povezava do interneta saj so vse komponente rešitve zapakirane z docker compose??
+* Za vzpostavitev je potrebna internetna povezava, saj so vse komponente rešitve zgrajene, zapakirane in shranjene v Docker Hub.
