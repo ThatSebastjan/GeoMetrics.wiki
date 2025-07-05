@@ -9,6 +9,7 @@ Sledijo primeri ustvarjanja uporabniškega računa, prijave in urejanja uporabni
 ## 1.1 Registracija
 
 Potek registracije:
+
 1. V stranski vrstici se v spodnjem delu najdemo **Registrer**. 
 
 > V primeru da tipke **Registrer** ne vidimo v stranski vrstici, je trenutno prijavljen drug uporabnik. Takrat najprej pritisnemo tipko **Preferences** da odpremo nastavitve in od tam pritisnemo tipko **Log Out**. Za tem bo tipka **Registrer** na voljo v stranski vrstici.
@@ -71,7 +72,7 @@ Postopek filtriranja parcel (Smart Select):
 
 # 4. Primerjava parcel
 
-Proces primerjave parcel (Side by side):
+Potek primerjave parcel (Side by side):
 
 1. V stranski vrstici pritisnemo na **Side By Side**
 
@@ -85,7 +86,45 @@ Proces primerjave parcel (Side by side):
 
 ## 5.1 Shranjevanje rezultatov
 
+> Preden lahko rezultate shranimo se moramo prijaviti - glej _**1.2 Prijava**_
+
+Potek shranjevanja rezulatov:
+
+1. Izvedemo oceno tveganja - **_glej 2._**
+
+2. Odpremo vrstico z rezultati
+
+3. Pritisnemo tipko **Save report**
+
+4. Prikaže se obrazec za shranjevanje parcele, vnesemo ime in pritisnemo **Save**
+
+5. Ko so rezultati shranjeni nam aplikacija ponudi možnost da si jih ogledamo. Če si jih želimo ogledati pritisnemo "Yes"
+
 ## 5.2 Izvažanje rezultatov v PDF datoteko
 
+Proces izvažanja rezultatov v PDF datoteko:
+
+1. Najprej moramo odpreti resultate, ki jih želimo izvoziti. To lahko storimo pri shranjevanju rezultatov - _**glej 5.1**_ - ali tako, da v stranski vrstici izberemo razdelek **Results** in od tam izberemo poljubne predhodno shranjene rezultate s tipko **View Details**.
+
+2. Počakamo da se rezulatai naložijo
+
+3. Na strani najdemo tipko **Export as PDF** in počakamo da se datoteka izvozi.
+
+4. Glede na nastavitve našega brskalnika se bo morda pojavilo okno za shranjevanje datoteke, v nasprotnem primeru bo datoteka shranjena v provzeti direktorij za prenose.
+
 ## 5.3 Deljenje povezave do rezultatov
+
+Proces deljenja rezultatov z drugimi:
+
+1. Najprej moramo odpreti resultate, ki jih želimo Deliti. To lahko storimo pri shranjevanju rezultatov - _**glej 5.1**_ - ali tako, da v stranski vrstici izberemo razdelek **Results** in od tam izberemo poljubne predhodno shranjene rezultate s tipko **View Details**.
+
+2. Počakamo da se rezulatai naložijo
+
+3. Na strani najdemo tipko **Share Assessmen**.
+
+4. Pojavilo se bo okno, ki bo uporabnika obvestilo, da je povezava do rezultata shranjena v odložišče (clipboard).
+
+5. Od tu lahko delimo naše rezultate z drugimi po poljubnem mediju.
+
+> Uporabnik, ki bo prejel naše rezultate bo moral za ogled teh biti pred tem prijavljen - **_glej 1.2_**
 
