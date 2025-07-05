@@ -47,8 +47,6 @@ Potek urejanja profila:
 
 # 2. Ocena tveganja
 
-## 2.1 Osnovna ocena tveganja
-
 Postopek izračuna ocene:
 
 1. V stranski vrstici pritisnemo na **Asess**, in potem **Assessment**
@@ -57,7 +55,7 @@ Postopek izračuna ocene:
 
 3. Za izbrano parcelo se izvede ocena tveganja. Ocene tveganja se nahajajo v zavhiku na dnu strani, za podrobnosti pritisnemo **⇡**
 
-## 2.2 Filtriranje parcel
+# 3 Filtriranje parcel
 
 Postopek filtriranja parcel (Smart Select):
 
@@ -71,7 +69,7 @@ Postopek filtriranja parcel (Smart Select):
 
 5. Izbrane parcele se obrobijo v različnih barvah in so označene na zemljevidu.
 
-## 2.3 Primerjava parcel
+# 4. Primerjava parcel
 
 Proces primerjave parcel (Side by side):
 
