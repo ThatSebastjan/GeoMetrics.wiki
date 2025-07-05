@@ -37,7 +37,7 @@ Naša rešitev sestoji iz: **(TODO VSE TEHNOLOGIJE NASTEJ)**
 
 ### Sistemske zahteve
 
-* Operacijski sistem:
+* Podprti operacijski sistemi:
   * Linux
   * MacOS
   * Windows
@@ -46,5 +46,9 @@ Naša rešitev sestoji iz: **(TODO VSE TEHNOLOGIJE NASTEJ)**
   * Docker
   * Docker Compose
 
-* Minimalni 
+* Minimalne sistemske zahteve:
+  * CPE: 2 ali več jederni
+  * RAM: 4 GB ali več
+  * Disk: 10 GB ali več
 
+Za vzpostavitev je potrebna tudi povezava do interneta saj so vse komponente rešitve zapakirane z docker compose??
