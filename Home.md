@@ -27,7 +27,7 @@ Naša rešitev sestoji iz: **(TODO VSE TEHNOLOGIJE NASTEJ)**
 
 ## Katere so funkcionalne zahteve projekta?
 
-### Ključne funkcionalnosti naše rešitve so:
+### Ključne funkcionalnosti naše rešitve
 * izračun ocene tveganja za zemljišče na podlagi podatkov iz podatkovne baze,
 * iskanje optimalnih parcel na podlagi nastavljenih parametrov,
 * prikaz ogroženih območij na zeljevidu s heatmap-om,
