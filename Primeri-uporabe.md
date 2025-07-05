@@ -81,7 +81,11 @@ Proces primerjave parcel (Side by side):
 
 4. Počakamo na izračun ocene tveganja in parceli med seboj primerjamo
 
+# 5. Rezultati
 
+## 5.1 Shranjevanje rezultatov
 
+## 5.2 Izvažanje rezultatov v PDF datoteko
 
+## 5.3 Deljenje povezave do rezultatov
 
