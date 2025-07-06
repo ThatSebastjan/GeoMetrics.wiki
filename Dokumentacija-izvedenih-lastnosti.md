@@ -160,6 +160,65 @@ Ob izbiri prikaza potresne nevarnosti se bodo ob zadnostni povečavi prikazale t
 
 
 
+
+## 7. Shranjevanje parcel
+
+**Namen implementacije:**<br>
+Uporabniku omogočiti shranjevanje parcel za poznejši pregled in primerjavo.
+
+
+**Način implementacije:**<br>
+V vseh pogledih z zemljevidom (z izjemo zavihka "Risk Lens") je v kontkestnem meniju, ki ga uporabnik odpre z desnim klikom na parcelo, prisotna možnost "Save lot".<br>
+Ob izbiri je uporabniku ponujena možnost vnosa imena pod katerim bo parcela shranjena, kot tudi avtomatično pridobljen naslov parcele, ki ga lahko uporabnik popravi (za pridobitev naslova je uporabljen [MapBox reverse Geocoding API](https://docs.mapbox.com/api/search/geocoding/)). Vnosno polje je lastna implementacija s podobno funkcionalnostjo vgrajeni funkciji `alert`, le da je asinhrona in bolj prilagodljiva.<br>
+Ob kliku na gumb "Save", se izvede POST zahtevek na API pot `/users/saveLot` z vnešenimi podatki in identifikatorjem parcele v telesu.<br>
+Shranjene parcele so prikazane v zavihku "Locations", kjer so pridobljene z GET zahtevkom na API pot `/users/getSavedLots`.<br>
+Ob brisanju shranjene parcele se izvede DELETE zahtevek na pot `/users/savedLots`.
+
+
+**Način uporabe:**<br>
+Uporabnik lahko v večini pogledov (razen v zavihku "Risk Lens"), z desnim klikom na parcelo, odpre kontekstni meni v katerem je ponujena možnost "Save lot".<br>
+Ob izbiri te možnosti je uporabniku prikazan meni z vnosnim poljem za ime shranjene parcele in avtomatično izpolnjenim poljem z naslovom parcele, ki ga lahko uporabnik po želji popravi.<br>
+Ob kliku na gumb "Save" se parcela shrani, s klikom gumba "Cancel" pa uporabnik prekliče postopek shranjevanja.<br>
+<br>
+
+Uporabnik lahko pregleda shranjene parcele v zavihku "Locations", kjer ima možnost ogleda parcele na zemljevidu (popeljan je v pogled "Assess"), izbiro te parcele za primerjavo in odstranitev shranjene parcele.
+
+<br>
+
+
+
+## 8. Shranjevanje poročil
+
+**Namen implementacije:**<br>
+Uporabniku omogočiti shranjevanje in deljenje poročil o oceni parcele ter zagotoviti podrobnejši vpogled v oceno.
+
+
+**Način implementacije:**<br>
+Za shranjevanje poročila je odgovorna API pot `/users/saveReport`. POST zahtevkek na to točko API-ja se izvede ob kliku gumba za shrambo poročila in vnosu ustreznih podatkov (ime poročila in naslov parcele).<br>
+Na strani strežnika se pridobijo podatki o najbližjem vodnem telesu, najbližji gasilski postaji ter nadmorski višini parcele. Ti so uporabljeni za generacijo povzetka poročila s pomočjo umetne inteligence (uporabljen [GitHub Models API](https://docs.github.com/en/github-models)).<br>
+Poročila so shranjena posebej za vsakega uporabnika, a z ustrezno povezavo lahko do njih dostopa kateri koli uporabnik, kar omogoča deljenje.
+<br>
+
+Seznam shranjenih poročil pridobi odjemalec z GET zahtevkom na API pot `/users/getReports`, podatke o posameznem poročilu pa z GET zahtevkom na pot `/users/getReportDetails/<id poročila>`.<br>
+Ob brisanju poročila se pošlje DELETE zahtevek na API pot `/users/report/<id poročila>`.
+
+
+**Način uporabe:**<br>
+Uporabniku je na vseh pogledih s funkcionalnostjo izračuna tveganja za parcelo ponujena možnost shrambe poročila za podrobnejši vpogled. Do te možnosti uporabnik dostopa s pregledom podrobnosti ocene in klikom na gumb "Save Report", ki se nahaja na dnu razdelka z oceno.<br>
+Ob kliku tega gumba bo uporabniku ponujena možnost za vnos imena poročila in dopolnitve naslova parcele.<br>
+Po uspešni shrambi, bo prikazana možnost ogleda poročila.
+<br>
+
+Uporabnik lahko v zavihku "Results" površinsko pregleda shranjena poročila in s klikom na gumb "View Details" odpre posamezno poročilo za podrobnejši vpogled.<br>
+V podrobnejšem vpogledu ima možnost deliti poročilo (avtomatično kopiranje URL-ja), izvoziti poročilo v obliki PDF dokumenta ali pa to izbrisati.<br>
+Prikazani so tudi podrobnejši podatki, ki niso zajeti v osnovnem pogledu ocene parcele. To so: datum izvedbe ocene, površina parcele, nadmorska višina, oddaljenost od najbližjega vodnega telesa in oddaljenost najbližje gasilske postaje v primeru naravne katastrofe.<br>
+Dodatno je prikazana splošna številska ocena varnosti parcele (od 1 do 10), kot tudi povzetek ocene in podrobnejši opis za vsako izmed naravnih nevarnosti.
+
+<br>
+
+
+
+
 # Prevajanje programskih jezikov
 
 
