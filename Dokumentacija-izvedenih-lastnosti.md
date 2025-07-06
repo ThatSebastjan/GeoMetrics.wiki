@@ -19,7 +19,7 @@ Odjemalec nato procesira podatke o novih parcelah in jih doda v prikaz na zemlje
 
 
 **Način uporabe:**<br>
-Uporabnik izbere kateri koli pogled v aplikaciji kjer je prikazan zemljevid (Assess, Smart Select, Side By Side, Risk Lens) in ob zadostni ravni povečave (>13.5) se bodo na zemljevidu prikazale parcele z identifikacijskimi številkami v sredini.
+Uporabnik izbere kateri koli pogled v aplikaciji, kjer je prikazan zemljevid (Assess, Smart Select, Side By Side, Risk Lens) in ob zadostni ravni povečave (>13.5) se bodo na zemljevidu prikazale parcele z identifikacijskimi številkami v sredini.
 
 <br>
 
@@ -52,7 +52,7 @@ Ob kliku na gumb s puščico navzgor, ki se nahaja na vrhu tega razdelka, se bo 
 ## 3. Iskanje glede na naslov ali številko parcele
 
 **Namen implementacije:**<br>
-Omogočiti uporabniko fleksibilen način iskanja - glede na naslov, regijo ali številko parcele.
+Omogočiti uporabniku fleksibilen način iskanja - glede na naslov, regijo ali številko parcele.
 
 
 **Način implementacije:**<br>
