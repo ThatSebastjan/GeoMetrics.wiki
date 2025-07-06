@@ -361,8 +361,14 @@ Testirane so naslednje funkcionalnosti:
 - Pametna izbira zemljišč na podlagi filtrov in izračunanih tveganj (smartSelect), vključno z obravnavo napačnih vhodnih podatkov.
 
 **Način uporabe:**<br>
+Kot administrator poskrbim, da se ob vsakem potisku kode v podmapo WebApp/backend ali ob vsakem pull requestu samodejno sproži CI proces preko GitHub Actions.
+Ta delovni tok se izvede na okolju z operacijskim sistemom Ubuntu in trenutno testira kodo z uporabo Node.js različice 22.x.
+Ob zagonu se:
+- koda klonira iz repozitorija,
+- namestijo vse odvisnosti preko npm i in izvedejo vsi avtomatski testi z ukazom npm test.
 
-
+V primeru neuspešnih testov CI proces označi spremembo kot neuspešno, s čimer preprečimo združevanje ali nalaganje neveljavne kode.
+S tem zagotovimo, da so vse spremembe v backend delu aplikacije predhodno preverjene in delujoče.
 
 
 
