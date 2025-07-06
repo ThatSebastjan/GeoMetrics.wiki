@@ -324,7 +324,7 @@ Kot administrator zagotovim da se zagonu strežnika najprej naloži konfiguracij
 **Namen implementacije:**<br>
 Poenastavitev nameščanja in vzpostavitve storitve v izoliranem okolju. To nam omogoči hitro in zanesljivo nameščanje in posodabljanje storitve tekom razvoja.
 
-**Način implementacije: ** <br>
+**Način implementacije:**<br>
 Na navidezni strežnik (VM) sta nameščena Docker in Docker Compose, preko katerih se celotna aplikacija zažene v ločenih kontejnerjih za frontend in backend del. S tem se zagotovi večja prenosljivost, izolacija in dosledno delovanje ne glede na osnovni sistem.
 CI/CD proces je avtomatiziran z uporabo GitHub Actions. Ob vsakem potisku na vejo main, če je bila spremenjena katera koli datoteka v mapi WebApp/frontend ali WebApp/backend, se sproži potek dela (workflow), ki:
 -	preveri spremembe v frontend/backend delu,
