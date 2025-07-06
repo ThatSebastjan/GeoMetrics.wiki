@@ -281,3 +281,14 @@ DatabaseViewerTab je implementiran kot Composable funkcija v Jetpack Compose in 
 
 **Način uporabe:**<br>
 Ko odpreš zavihek, se ti bodo prikazali vsi podatki izbranega elementa. Z uporabo gumbov se potem lahko premikaš po straneh podatkovne baze. S klikom na edit lahko vsak posamezen element tudi urejaš. S klikom na save se potem spremembe shranijo in podatkovna baza se posodobi.
+
+##5. Spletna storitev
+
+**Namen implementacije:**<br>
+Za centraliziran dostop do podatkov. Vse se dogaja prek back-end serverja, kar vodi do lažje preglednosti in organiziranosti.
+
+**Način implementacije:**<br>
+Spletna storitev je implementirana s pomočjo API client razreda in knjižnice okhttp3. Funkcije, ki so implementirane v API client pošljejo na naš back-end request za neke informacije, server pa temu pošlje odgovor. Funkcije uporabljajo template, tako da nam vsaka funkcija omogoča uporabo vseh razredov, tako da je koda bolje organizirana in berljiva.
+
+**Način uporabe:**<br>
+Count, get, insert in update funkcije se uporabljajo kjer koli se zahtevajo podatki iz podatkovne baze. Ko je potrebna interakcija s podatkovno bazo, se pokliče primerna funkcija za request na back-end, kjer se potem izvede logika za pridobivanje podatkov iz podatkovne baze. Ti podatki se potem prikažejo na dodeljenih mestih v programu.
