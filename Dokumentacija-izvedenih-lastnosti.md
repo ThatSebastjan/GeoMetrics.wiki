@@ -154,3 +154,80 @@ Ob zadostni povečavi na zemljevidu, bo plast s toplotnim zemljevidom počasi sp
 <br>
 
 Ob izbiri prikaza potresne nevarnosti se bodo ob zadnostni povečavi prikazale točke, katerim lahko uporabnik približa kazalec in sproži prikaz tabele s seznamom potresov v bližini te točke. Potresi so časovno razvrščeni in za vsakega sta prikazana magnituda in datum pojavitve.
+
+<br>
+
+
+
+
+# Prevajanje programskih jezikov
+
+
+## 1. Leksikalni analizator - Scanner
+
+**Namen implementacije:**<br>
+Razčlemba vhodnega programa na osnovne leksikalne simbole (tokene), tj. števila, separatorje, identifikatorje, rezervirane besede, ...
+
+
+**Način implementacije:**<br>
+Leksikalni analizator je implementiran kot variacija determinističnega končnega avtomata, ki podpira preprosta pravila podobna regularnim izrazom.
+Pravila so definirana kot zaporedje vzorcev, izmed katerih ima vsak določena pravila ujemanja (točno ujemanje, nič ali večkrat, enkrat ali več).
+Analizator je implementiran kot razred, ki izpostavlja funkcijo nextToken za pridobitev naslednjega leksikalnega simbola ali EOF v primeru konca datoteke.
+
+
+**Način uporabe:**<br>
+Uporabnik ustvari instanco razreda `Scanner`, ki kot argument prejme vhodni tok znakov (vhodna datoteka). S klicanjem metode `nextToken` pridobi leksikalne simbole vhodnega programa.
+
+<br>
+
+
+
+## 2. Sintaktični analizator - Parser
+
+**Namen implementacije:**<br>
+Iz zaporedja osnovnih leksikalnih simbolov generirati abstraktno sintaktično drevo na osnovi definirane BNF notacije jezika. 
+
+
+**Način implementacije:**<br>
+Parser je implementiran kot razred, ki kot argument prejme instanco leksikalnega analizatorja.<br>
+Izpostavlja eno javno metodo `parse`, ki vrne zgrajeno abstraktno sintaktično drevo ali `null` v primeru napake.<br>
+Funckije v parserju so preslikava neterminalov jezika definiranih z BNF notacijo, kjer vsaka izmed njih vrača instanco razreda `Node`.<br>
+`Node` je obstrakten razred in je osnoven gradnik/vozlišče abstraktnega sintaktičnega drevesa iz katerega so izpeljani vsi osnovni konstrukti jezika.
+<br>
+V primeru napake (pričakovan je bil drug leksikalni simbol, kot je bil prejet) javi analizator napako z informacijami v kateri vrstici in stolpcu je do napake prišlo ter kateri simbol je bil pričakovan.
+
+
+**Način uporabe:**<br>
+Uporabnik ustvari instanco razreda `Parser` in kot argument poda instanco razreda `Scanner`.<br>
+S klicem metode `parse` pridobi zgrajeno abstraktno sintaktično drevo ali `null` v primeru napake.
+
+<br>
+
+
+
+## 3. Interpreter
+
+**Namen implementacije:**<br>
+Ovrednotiti abstraktno sintaktično drevo, ki ga dobimo kot rezultat sintaktične analize in vrniti rezultat izvedenega programa.<br>
+Omogočiti izvoz rezultata izvedbe programa v tekstovni ali GeoJSON obliki za vizualizacijo.
+
+
+**Način implementacije:**<br>
+Interpreter je implementiran na podlagi vzorca obiskovalca (visitor pattern). Implementira vse metode vmesnika `Visitor` v razredu `Node`.<br>
+Posamezna metoda ustreza interpretaciji enega izmed vozljišč abstraktnega sintaktičnega drevesa in vrača rezultat tipa `Object`.<br>
+`Object` je osnoven podatkovni tip jezika in predstavlja ovoj okoli vseh podprtih podatkovnih tipov jezika.
+Jezik je dinamično tipiziran, zato je bila potrebna uporaba lastnega osnovnega tipa, da se tako izognemu uporabi nadtipa Any in konstantnega preverjanja tipov
+z operatorjem `is`. Posledično omogoča avtomatsko dodelitev tipa brez eksplicitne specifikacije, kot tudi preverjanje veljavnosti tipa podane vrednosti.
+<br>
+
+Podprte so tudi vgrajene nativne funkcije, ki jih lahko poljubno dodajamo. Te kot argument prejmejo seznam vrednosti tipa `Object` in vrnejo v `Object` zapakirano vrednost. Podprte so tudi getter lastnosti, ki interno sprožijo klic vgrajene funckije.
+<br>
+
+Kot rezultat interpretacije, vrne metoda `interpret` vrednost tipa `Block`, ki vsebuje druge blokovne konstrukte jezika in omogoča rekurziven izvoz v tekstovno ali GeoJSON obliko preko metod `toString`, `toFeatureCollection` in `toGeoJSON`.
+
+
+**Način uporabe:**<br>
+Uporabnik ustvari instanco razreda `Interpreter` in pokliče metodo `interpret` z abstraktnim sintaktičnim drevesom, ki je rezultat `Parser-ja` kot argument.
+Nad rezultatom pokliče metodo `toFeatureCollection().json()` ali `toString` in rezultat shrani v datoteko za kasnejšo vizualizacijo.
+
+Jezik podpira definicije objektov (katastrov, parcel in območij naravnih nevarnosti), osnovne aritmetične operacije, definicijo lastnosti objektov, lambda izraze, uvažanje ene ali več GeoJSON lastnosti iz datoteke, vejitve (foreach zanke, if/else stavke), gnezdenje, prekiravnaje lokalnih spremenljivk, vgrajene funkcije in druge konstrukte. Za primere programov poglejte datoteke v direktoriju `DSL/Interpreter/src/main/resources`.
