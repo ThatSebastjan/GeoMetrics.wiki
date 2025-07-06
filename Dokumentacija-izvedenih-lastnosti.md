@@ -1,0 +1,156 @@
+# Spletno programiranje
+
+
+## 1. Prikaz parcel na zemljevidu
+
+**Namen implementacije:**<br>
+Omogočiti uporabniku enostaven, jasen in performančno učinkovit pregled parcel na zemljevidu.
+
+
+**Način implementacije:**<br>
+Zemljevid je implementiran s pomočjo odprtokodne knjižnice [MapBox GL JS](https://docs.mapbox.com/mapbox-gl-js/overview/).
+
+Prikaz mej parcel in njihovih identifikatorjev (številka parcele) je izveden s pomočjo MapBox plasti (Layers), katerim se podatki prirejajo dinamično ob premiku po zemljevidu.
+
+Pridobivanje podatkov o parcelah se izvede ob pomiku ali spremembi povečave zemljevida. Podatki se zahtevajo samo za območje, ki prej ni bilo vidno, da zmanjšamo količino prenesenih podatkov.
+
+Podatki so pridobljeni z GET zahtevkom na API pot `/map/query` z dvema parametroma - prejšnjim in trenutnim vidnim območjem. Strežnik izračuna novo vidno območje, pridobi in filtrira parcele ter vrne odgovor v obliki polja parcel (JSON).
+Odjemalec nato procesira podatke o novih parcelah in jih doda v prikaz na zemljevidu.
+
+
+**Način uporabe:**<br>
+Uporabnik izbere kateri koli pogled v aplikaciji kjer je prikazan zemljevid (Assess, Smart Select, Side By Side, Risk Lens) in ob zadostni ravni povečave (>13.5) se bodo na zemljevidu prikazale parcele z identifikacijskimi številkami v sredini.
+
+<br>
+
+
+
+## 2. Izračun tveganja za parcelo
+
+**Namen implementacije:**<br>
+Uporabniku omogočiti enostaven način za izračun tveganja posameznih naravnih dejavnikov (poplav, plazov in potresov) za določeno parcelo.
+
+Poenotiti in poenostaviti ravni tveganja posameznih naravnih dejavnikov ter jih uporabniku prikazati na jasen način z dodatno razlago.
+
+
+**Način implementacije:**<br>
+V razdelku aplikacije za oceno tveganja (Assess) se ob kliku na posamezno parcelo pošlje POST zahtevek na API pot `/map/assess` s parametrom `bounds` v telesu zahtevka (ta podaja meje izbrane parcele).
+
+Strežnik na podagi podatkov o poplavnih in plazovitih območjih ter zgodovini bližnjih potresov izračuna tveganje za posamezen dejavnik (v razponu od 0 do 100).
+Na zahtevek odgovori z izračunanimi tveganji in opisom, ki je prikazan kot dodatna razlaga. Slednji je pridobljen iz predefiniranega seznama opisov za posamezen naravni dejavnik, s korakom 5%.
+
+
+**Način uporabe:**<br>
+Uporabnik izbere v aplikaciji pogled "Assess". Na zemljevidu poišče želeno parcelo in klikne nanjo.<br>
+V razdelku aplikacije s števci, ki se nahaja na dnu zemljevida, se bodo po izračunu prikazale ocene tveganj naravnih dejavnikov za izbrano parcelo.<br>
+Ob kliku na gumb s puščico navzgor, ki se nahaja na vrhu tega razdelka, se bo meni razširil in prikazali se bodo opisi za vsako izmed tveganj. Če je uporabnik prijavljen bo imel na voljo možnost shraniti poročilo ocene za kasnejši podrobnejši pregled.
+
+<br>
+
+
+
+## 3. Iskanje glede na naslov ali številko parcele
+
+**Namen implementacije:**<br>
+Omogočiti uporabniko fleksibilen način iskanja - glede na naslov, regijo ali številko parcele.
+
+
+**Način implementacije:**<br>
+Ob vnosu v polje za iskanje in pritisku tipke enter, se izvede funkcija, ki preveri tip vnešenih podatkov.<br>
+
+Ob vnosu identifikatorja parcele (ta je lahko v obliki `<št. katastrske občine>`-`<št. parcele>` ali samo `<št. parcele>`) se na strežnik pošlje GET zahtevek na pot `/map/find` z obveznim parametrom št. parcele in opcijskim parametrom št. katastrske občine.<br>
+Strežnik iz podatkovne baze pridobi vse parcele ki ustrezajo podani številki parcele in jih ob navedeni številki katastrske občine še filtrira glede na to.<br>
+Strežnik nato vrne seznam parcel, ki se ujemajo z navedenimi podatki, in še doda okvirne meje vsake izmed parcel (bounding box), ki bodo odjemalcu služile za navigacijo na zemljevidu.<br>
+
+Ob vnosu naslova, se s pomočjo [MapBox foward Geocoding API-ja](https://docs.mapbox.com/api/search/geocoding) izvede iskanje 5 najbližjih ujemajočih naslovov v Sloveniji (to so lahko regije, mesta, ulice ali točni naslovi).
+
+
+**Način uporabe:**<br>
+Uporabnik izbere pogled "Assess" in v iskalno vrstico, ki se nahaja na vrhu zemljevida, vnese iskalni niz (številko parcele, naslov) in pritisne tipko enter.<br>
+Iz prikazanega seznama rezultatov s klikom izbere enega izmed njih, kar sproži premik pogleda na zemljevidu.
+
+<br>
+
+
+## 4. Izbira in filtriranje parcel na poljubnem območju
+
+**Namen implementacije:**<br>
+Omogočiti uporabniku iskanje parcel, ki ustrezajo željenim merilom, na poljubnem območju.<br>
+Iskanje najboljših parcel na določenem območju.
+
+
+**Način implementacije:**<br>
+Zemljevid je prekrit s prozornim `<canvas>` elementom, ki se razteza čez celoten zaslon. Uporabljen je za izris grafike, ki je knjižnica MapBox ne omogoča ali pa bi bila implementacije z uporabo te knjižnice prezahtevna.<br>
+Na tem canvas elementu, se prikazuje trenutno izbrano območje, obrobe parcel in zatemnjeno ozadje ob fokusiranju izbrane parcele (clipping mask).
+<br>
+
+Ob izbiri območja se na strežnik pošlje POST zahtevek na pot `/map/smartSelect` s podatki o izbranem območju in filtru v telesu (bounds in filter lastnosti v telesu zahtevka).<br>
+Strežnik iz podatkovne baze pridobi vse parcele na izbranem območju (samo tiste, ki so v celoti zajete. Delna prekrivanja niso upoštevana) in za vsako izmed njih izvede funkcijo za oceno tveganja.<br>
+Rezultati so filtrirani in razvrščeni glede na izbrano metodo filtriranja, ter posredovani odjemalcu.<br>
+
+Na odjemalčevi strani se pogled na zemljevidu prilagodi tako, da zajame vse parcele v odgovoru strežnika, ter vsako izriše z barvno obrobo.
+
+
+**Način uporabe:**<br>
+Uporabnik v stranskem meniju aplikacije izbere zavihek "Smart Select" -> "Select Area".<br>
+Na zemljevidu lahko z levim klikom dodaja točke, ki omejujejo izbrano območje ali pa jih z desnim klikom v bližini točke odstrani. V primeru desnega klika brez bližnjih točk (>10px) bo ponujena možnost resetiranja celotnega območja izbire.<br>
+Uporabnik izbiro zaključi z desnim klikom na začetno točko izbire.<br>
+Po končani izbiri je uporabniku ponujena možnost izbire filtra. Tukaj lahko izbira med prikazom deleža najboljših parcel (1%-50%) ter poljubnim filtriranjem glede na posamezeno naravno nevarnost (max. % možnosti poplav, plazov in potresov).<br>
+Ob kliku gumba "Apply" se izvede filtriranje - to lahko za večja območja traja nekaj časa, zaradi velikega števila parcel.
+<br>
+
+Po filtriranju so ustrezne parcele na zemljevdiu prikazane z barvno obrobo. S klikim na katero izmed njih se uporabniku prikaže ocena naravnih tveganj v spodnjem razdelku s števci.
+<br>
+
+Z desnim klikom na zemljevidu odpremo kontekstni meni, v katerem je ponujena možnost izvedbe ponovnega filtriranja nad istim območjem s spremenjenimi parametri (Change filters), kot tudi možnost resetiranja za ponovno izbiro območja (Reset selection).
+
+<br>
+
+
+
+## 5. Primerjava dveh parcel
+
+**Namen implementacije:**<br>
+Uporabniku omogočiti enostavno primerjavo naravnih tveganj dveh poljubno izbranih parcel v enem pogledu aplikacije.
+
+**Način implementacije:**<br>
+Parcele za primerjavo lahko izberemo ali odstranimo preko kontekstnega menija. Ob izbiri parcele se ta prikaže na zemljevidu s obarvano oborbo, za katero je uporabljen `<canvas>` element omenjen pri [prejšnji lastnosti](#4-izbira-in-filtriranje-parcel-na-poljubnem-območju).<br>
+Ob izbiri dveh parcel se za vsako pošlje na strežnik POST zahtevek na API pot `/map/assess` kot je to opisano pri [implementaciji druge lastnosti](#2-izračun-tveganja-za-parcelo).
+
+
+**Način uporabe:**<br>
+Uporabnik v navigacijskem meniju izbere zavhiek "Side By Side".<br>
+Na zemljevidu poišče parcelo, ki jo želi izbrati za primerjavo in z desnim klikom nanjo odpre kontekstni meni. V kontekstnem meniju izbere možnost "Add to comparison".<br>
+Če želi za primerjavo, kot prvo, izbrati katero drugo parcelo, lahko trenutno odstrani iz izbire z desnim klikom na parcelo in izbiro možnosti "Remove from comparison" v kontekstnem meniju.<br>
+Po izbiri prve parcele za primerjavo, uporabnik na zemljevidu poišče drugo parcelo in jo primerja s prvo izbrano z desnim klikom in izbiro možnosti "Compare with selected" v kontekstnem meniju.<br>
+Izvede se izračun tveganj za obe parceli, ki se prikaže v spodnjem razdelku s števci. Na levi strani so prikazani rezultati izračuna za prvo izbrano parcelo, na desni pa za drugo.<br>
+Ob podrobnem ogledu ocene za posamezno parcelo (klik na puščico na vrhu razdelka s števci) se parcela prikaže na nasprotni strani zemljevida, ki ni pokrita z razdelkom z oceno, da je uporabniku jasno na katero parcelo se nanašajo prikazani rezultati.
+<br>
+
+Po pregledu rezultatov je uporabniku omogočeno shranjevanje podrobnejšega poročila za posamezno parcelo (samo v primeru da je prijavljen), kot tudi ponovna primerjava drugih parcel.
+
+<br>
+
+
+
+## 6. Prikaz območij naravnih nevarnosti na zemljevidu
+
+**Namen implementacije:**<br>
+Uporabniku omogočiti pregled podatkov posameznih naravnih nevarnosti za celotno območje Slovenije.<br>
+Uporabno za hitro površinsko oceno tveganja naravnih nevarnosti na večjem območju interesa.
+
+
+**Način implementacije:**<br>
+Podatki so prikazani kot toplotni zemljevid (heatmap), ki je implementiran kot MapBox plast (layer) na podlagi točkovnih podatkov, ki zajemajo celotno območje Slovenije. Barva je določena na podlagi seštevka uteži/nevarnosti točk v okolici.
+Vir podatkov za poplave in plazove je statičen, saj je količina točk zelo velika (podatki se nahajajo v `/public` direktoriju zalednega dela aplikacije).
+Podatki za potrese so dinamično pridobljeni iz baze z GET zahtevkom na API pot `/map/earthquakes`, kajti novi potresi se pojavljajo na (skoraj) dnevni ravni.
+Na zemljevidu so ob zadostni povečavi prikazane točke potresov, ki so implementirane kot lastna MapBox plast. Informacije o bližnjih potresih so prikazane z uporabo MapBox Pop-up elementa in preproste HTML tabele.
+
+
+**Način uporabe:**<br>
+Uporabnik v stranskem meniju izbere zavihek "Risk Lens".<br>
+Privezto se na zemljevidu prikažejo podatki o poplavni nevarnosti. Tip prikazanih podatkov je mogoče spremeniti z izbiro v meniju na desni strani zaslona, kjer so prikazane ikone za posamazen tip nevarnosti (te si od zgoraj navzdol sledijo v naslednjem vrstnem redu: poplavna območja, plazovita območja in potresi).<br>
+Ob zadostni povečavi na zemljevidu, bo plast s toplotnim zemljevidom počasi spremenila prosojnost in postala nevidna, da ne zakrije prikazanih parcel.
+<br>
+
+Ob izbiri prikaza potresne nevarnosti se bodo ob zadnostni povečavi prikazale točke, katerim lahko uporabnik približa kazalec in sproži prikaz tabele s seznamom potresov v bližini te točke. Potresi so časovno razvrščeni in za vsakega sta prikazana magnituda in datum pojavitve.
