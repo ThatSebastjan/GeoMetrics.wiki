@@ -16,9 +16,13 @@ Sledeča navodila so namenjena uporabnikom, ki želijo za lastno uporabo in nada
 
 <br>
 
+Večji del projekta je napisan v programskem jeziku JavaScript, za katerega potrebujete izvajalno okolje [Node.js](https://nodejs.org/en).
+
+<br>
+
 ## Namestitev
 
-Najprej klonirajte repozitorij z uporabo naslednjega ukaza:
+Najprej klonirajte repozitorij z uporabo naslednjega ukaza (priporočeno je kloniranje glavne veje, saj ta vsebuje najnovejšo stabilno kodo):
 
 ```
 git clone https://github.com/ThatSebastjan/GeoMetrics.git
