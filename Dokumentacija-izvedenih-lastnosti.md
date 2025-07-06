@@ -341,7 +341,28 @@ Po zaključku procesa se sproži webhook obvestilo (npr. za potrebe spremljanja 
 
 ## 4. Avtomatsko testiranje kode
 **Namen implementacije:**<br>
+Z avtomatskimi testi zagotovimo, da ključne funkcionalnosti aplikacije delujejo pravilno, še preden se koda prenese v produkcijsko okolje. To zmanjšuje tveganje za napake, povečuje zanesljivost aplikacije in omogoča varno nadgrajevanje obstoječe kode.
+
 **Način implementacije:**<br>
+Testiranje je izvedeno z uporabo testnega ogrodja Jest v kombinaciji z Mockingoose, ki omogoča simulacijo delovanja MongoDB modelov brez povezave na dejansko podatkovno bazo. Testi pokrivajo tako uporabniške funkcionalnosti kot tudi funkcionalnosti zemljevida (map), vključno z obdelavo podatkov in analizo tveganj.
+
+Testirane so naslednje funkcionalnosti:
+	•	Uporabniški sistem (userRoutes.test.js):
+	•	Registracija novega uporabnika (uspešna in neuspešna).
+	•	Prijava z veljavnimi in neveljavnimi podatki.
+	•	Pridobivanje uporabniškega profila.
+	•	Posodabljanje profila z validacijo gesel in preverjanjem podvojenih podatkov.
+	•	Avtentikacija z JWT (uspešna in neuspešna).
+	•	Zemljevidni sistem (mapRoutes.test.js):
+	•	Iskanje zemljišč glede na prostorsko poizvedbo (mapQuery).
+	•	Iskanje posameznega zemljišča (mapFind).
+	•	Pridobivanje podatkov o potresih (queryEarthquakes).
+	•	Ocena tveganja za podano območje (assessArea).
+	•	Pametna izbira zemljišč na podlagi filtrov in izračunanih tveganj (smartSelect), vključno z obravnavo napačnih vhodnih podatkov.
+
 **Način uporabe:**<br>
+
+
+
 
 
