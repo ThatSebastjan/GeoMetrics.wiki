@@ -292,3 +292,56 @@ Spletna storitev je implementirana s pomočjo API client razreda in knjižnice o
 
 **Način uporabe:**<br>
 Count, get, insert in update funkcije se uporabljajo kjer koli se zahtevajo podatki iz podatkovne baze. Ko je potrebna interakcija s podatkovno bazo, se pokliče primerna funkcija za request na back-end, kjer se potem izvede logika za pridobivanje podatkov iz podatkovne baze. Ti podatki se potem prikažejo na dodeljenih mestih v programu.
+
+# Sistemska Administracija
+
+## 1. Oracle Cloud strežnik
+
+**Namen implementacije:**<br>
+Omogočiti zmogljiv, zanesljiv in vedno razpoložljiv strežnik za gostovanje spletne aplikacije preko brezplačnega paketa storitve Oracle Cloud. Strežnik mora biti dovolj zmogljiv da bo lahko gostil podatkovno bazo in zaledni del naše aplikacije in pri tem ohranjal performančnost ter nizke odzivne čase za zahteve s strani odjemalcev.
+
+**Način implementacije:**<br>
+Preko spletne strani storitve Oracle Cloud administrator ustvaril brezplačen račun in ustvaril Linux virtualno napravo (VM), ki jo pokriva brezplačen paket storitev Oracle Cloud platforme. V času ustvarjanja VM administrator preme SSH zasebni ključ, ki ga je uporabi za upravljanje z VM.
+
+**Način uporabe:**
+Kot administrator se lahko z uporabo SSH zasebnega ključa prijavim na strežnik in ga upravljam. Preko terminalnega okna lahko nameščam, prenašam in zaganjam vse potrebno za delovanje naše storitve – zaledni, čelni del in podatkovno bazo v Docker kontejnerjih.
+
+## 2. Zagotavljanje varnosti strežnika
+
+**Namen implementacije:**<br>
+Preprečiti nepooblaščen dostop do VM ter zagotoviti integriteto shranjenih uporabniških podatkov.
+
+**Način implementacije:**<br>
+Za nadzor omrežnega prometa se uporabi `iptables`, s katerim se nastavi pravila požarnega zidu za dohodni in odhodni promet. S tem preprečimo nepooblaščen dostop do VM in zmanjšamo možnost izgube podatkov ali izpada storitve zaradi napada.
+
+Dostop do podatkovne baze MongoDB dodatno zaščitimo z geslom. Geslo je shranjeno v `.env` datoteki, ki ni vključena v Git repozitorij (zaradi ustrezne konfiguracije `.gitignore `datoteke), s čimer preprečimo razkritje občutljivih podatkov.
+
+**Način uporabe:**<br>
+Kot administrator zagotovim da se zagonu strežnika najprej naloži konfiguracija iptables, ki določa varnostna pravila za omrežni promet ter da aplikacija ob zagonu prebere občutljive podatke iz .env datoteke, vključno z geslom za povezavo z MongoDB.
+
+## 3. Docker in nameščanje storitve na strežnik
+
+**Namen implementacije:**<br>
+Poenastavitev nameščanja in vzpostavitve storitve v izoliranem okolju. To nam omogoči hitro in zanesljivo nameščanje in posodabljanje storitve tekom razvoja.
+
+**Način implementacije: ** <br>
+Na navidezni strežnik (VM) sta nameščena Docker in Docker Compose, preko katerih se celotna aplikacija zažene v ločenih kontejnerjih za frontend in backend del. S tem se zagotovi večja prenosljivost, izolacija in dosledno delovanje ne glede na osnovni sistem.
+CI/CD proces je avtomatiziran z uporabo GitHub Actions. Ob vsakem potisku na vejo main, če je bila spremenjena katera koli datoteka v mapi WebApp/frontend ali WebApp/backend, se sproži potek dela (workflow), ki:
+-	preveri spremembe v frontend/backend delu,
+-	po potrebi zgradi novo različico kontejnerja za ustrezni del aplikacije,
+-	ter sliko naloži na Docker Hub (glede na platformo linux/arm64).
+
+Vse občutljive informacije, kot so dostopni podatki do Docker Huba in API ključi, so varno shranjeni v GitHub Secrets.
+
+**Način uporabe:**<br>
+Kot administrator poskrbim, da se ko razvijalec potisne kode na vejo main samodejno sproži CI/CD proces preko GitHub Actions.
+Ta delovni tok preveri, ali je prišlo do sprememb v mapi frontend ali backend. Če jih zazna, zgradi ustrezno Docker sliko.
+Slika se po uspešni gradnji naloži na Docker Hub, v repozitorij uporabnika, definiranega v GitHub Secrets
+Po zaključku procesa se sproži webhook obvestilo (npr. za potrebe spremljanja ali dodatne avtomatizacije), ki na ciljnem strežniku sproži prenos in vzpostavitev storitve z uporabo ukaza docker pull in ustrezne docker-compose.yml konfiguracije.
+
+## 4. Avtomatsko testiranje kode
+**Namen implementacije:**<br>
+**Način implementacije:**<br>
+**Način uporabe:**<br>
+
+
