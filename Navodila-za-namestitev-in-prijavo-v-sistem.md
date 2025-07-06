@@ -37,6 +37,15 @@ REACT_APP_MAPBOX_TOKEN=<Vaš MapBox API ključ>
 ```
 <br>
 
+Potreben je tudi GitHub access token za uporabo GitHub Models (umetna inteligenca za generiranje povzetka poročila). Access token lahko ustvarite v nastavitvah uporabniškega profila pod razdelkom Developer Settings > Personal access tokens > Fine-grained tokens. Ustvarjen žeton mora imeti Read-only dovoljenje za dostop do GitHub Models.<br>
+
+Generiran žeton shranite v datoteko `.env` v direktorij `/WebApp/backend/` na sledeč način:
+```
+ACCESS_TOKEN=<generiran žeton>
+```
+
+<br>
+
 
 ### Namestitev in zagon v okolju Docker
 
