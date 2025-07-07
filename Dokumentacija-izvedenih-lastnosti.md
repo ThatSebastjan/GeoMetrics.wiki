@@ -292,65 +292,62 @@ Nad rezultatom pokliče metodo `toFeatureCollection().json()` ali `toString` in 
 Jezik podpira definicije objektov (katastrov, parcel in območij naravnih nevarnosti), osnovne aritmetične operacije, definicijo lastnosti objektov, lambda izraze, uvažanje ene ali več GeoJSON lastnosti iz datoteke, vejitve (foreach zanke, if/else stavke), gnezdenje, prekiravnaje lokalnih spremenljivk, vgrajene funkcije in druge konstrukte. Za primere programov poglejte datoteke v direktoriju `DSL/Interpreter/src/main/resources`.
 <br>
 # Principi programskih jezikov
-
 ## 1. Posodabljanje podatkovne baze
-
 **Namen implementacije:**<br>
 Adminu omogoča posodabljanje podatkovne baze z aktualnimi podatki.
 
 **Način implementacije:**<br>
-Posodabljanje je implementirano s pomočjo uporabe web scraper-ja, podatki se pa potem primerjajo s podatki v podatkovni bazi in se dodajo manjkajoči. Ker je scrape-anje potresov precej počasno, se podatki primerjajo sproti in se ustavijo, ko je datum najnovejšega potresa v podatkovni bazi bolj nedaven, kakor scrapan potres.
+Posodabljanje je implementirano s pomočjo uporabe web scraper-ja. Podatki se primerjajo s podatki v podatkovni bazi in se dodajo manjkajoči. Ker je scrape-anje potresov precej počasno, se podatki primerjajo sproti in se ustavijo, ko je datum najnovejšega potresa v podatkovni bazi bolj nedaven, kakor scrapan potres.
 
 **Način uporabe:**<br>
-Uporabnik ima na voljo gumb, s katerim dobi podatke iz scraper-ja in ti podatki se primerjajo s podatki v podatkovni bazi. Če so novi podatki najdeni, se mu izpišejo in dobi možnost posodobiti podatkovno bazo. Če novih podatkov ni, se mu to izpiše.
+Uporabnik ima na voljo gumb, s katerim pridobi podatke iz scraper-ja. Ti podatki se primerjajo s podatki v podatkovni bazi. Če so novi podatki najdeni, se izpišejo in uporabnik dobi možnost posodobiti podatkovno bazo. Če novih podatkov ni, se to izpiše.
 <br>
 
 ## 2. Ustvarjanje namišljenih podatkov
-
 **Namen implementacije:**<br>
-Ustvarjanje namišljenih podatkov nam omogoča testiranje delovanja aplikacije, saj nam omogoča dodajanje vseh naravnih katastrofin gasilskih postaj. S temi lahko preverimo pravilno posodabljanje zemljevida na spletni aplikaciji, pravilen izpis podatkov in testiranje robnih primerov.
+Ustvarjanje namišljenih podatkov omogoča testiranje delovanja aplikacije, saj omogoča dodajanje vseh naravnih katastrof in gasilskih postaj. S temi je mogoče preveriti pravilno posodabljanje zemljevida na spletni aplikaciji, pravilen izpis podatkov in testiranje robnih primerov.
 
 **Način implementacije:**<br>
-Implementirali smo universal generator tab, kjer lahko izbereš kateri element v podatkovni bazi želiš ustvariti.
+Implementiran je universal generator tab, kjer je mogoče izbrati, kateri element v podatkovni bazi se želi ustvariti.
 
-Za vsak element lahko vpišeš longitude in latitude ter posamezne komponente elementov (na primer magnitude in depth pri earthquake). Earthquake in firestation podpirata le point, flood in landslide pa podpirata polygon.
+Za vsak element je mogoče vpisati longitude in latitude ter posamezne komponente elementov (na primer magnitude in depth pri earthquake). Earthquake in firestation podpirata le point, flood in landslide pa podpirata polygon.
 
 **Način uporabe:**<br>
-Uporabnik najprej izbere kateri element želi ustvariti, kateremu potem dodeli zaželene podatke. Ko uporabnik vse potrebne podatke za element vpiše, potem klikne gumb, ki element vstavi v podatkovno bazo.
-
+Uporabnik najprej izbere, kateri element želi ustvariti, in temu dodeli želene podatke. Ko so vsi potrebni podatki za element vpisani, se s klikom na gumb element vstavi v podatkovno bazo.
+<br>
 
 ## 3. Prikaz delovanja scraper-ja
-
 **Namen implementacije:**<br>
-Če uporabnika aplikacije zanima kako se scrapajo podatki, lahko delovanje vidi na tem zavihku.
+Če uporabnika aplikacije zanima, kako se scrapajo podatki, lahko delovanje vidi na tem zavihku.
 
 **Način implementacije:**<br>
 Razred Scraper uporablja knjižnico skrape.it za spletno pridobivanje podatkov o gasilskih postajah in potresih iz javno dostopnih virov. Metoda scrapeFireStations prenese XML podatke, jih obdela in pretvori v seznam objektov ScrapedFireStation. Metoda scrapeEarthQuakes pridobi zadnje potrese s spletne strani, preveri, ali so novejši od časovnega žiga v bazi, in asinhrono obdela podrobnosti (globino in koordinate) po serijah za boljšo učinkovitost. Rezultat so strukturirani podatki v obliki ScrapedEarthQuake, ki so pripravljeni za nadaljnjo uporabo v aplikaciji.
 
 **Način uporabe:**<br>
-Na scraper zavihku imaš button, s katerim zaženeš scraper. Potek scraper-ja in končni podatki se ti na koncu izpišejo v oknu na tem zavihku.
+Na scraper zavihku je gumb, s katerim se zažene scraper. Potek scraper-ja in končni podatki se na koncu izpišejo v oknu na tem zavihku.
+<br>
 
 ## 4. Vpogled v podatkovno bazo
-
 **Namen implementacije:**<br>
-Ta zavihek prikazuje vse elemente podatkovne baze v obratnem vrstnem redu. Omogoča nam lažji vpogled v nazadnje dodane podatke in urejanje teh podatkov.
+Ta zavihek prikazuje vse elemente podatkovne baze v obratnem vrstnem redu. Omogoča lažji vpogled v nazadnje dodane podatke in urejanje teh podatkov.
 
 **Način implementacije:**<br>
 DatabaseViewerTab je implementiran kot Composable funkcija v Jetpack Compose in omogoča modularno upravljanje različnih tipov podatkov iz baze. Znotraj funkcije se uporablja stanje (remember in mutableStateOf) za sledenje trenutno izbranega zavihka, strani paginacije in shranjevanje pridobljenih podatkov za posamezne entitete. Struktura uporabniškega vmesnika temelji na Column, kjer zgoraj definiran TabRow omogoča preklapljanje med tipi podatkov (npr. potresi, poplave, plazovi). Za prikaz podatkov se uporablja LazyColumn, ki omogoča učinkovit seznam z možnostjo urejanja posameznih zapisov. Ko uporabnik klikne “Edit”, se prikaz preklopi v urejevalni način z vnosnimi polji (OutlinedTextField), kjer lahko posodobi atribute zapisa. Shrani operacije potekajo z asinhrono uporabo CoroutineScope, kar zagotavlja nemoteno uporabniško izkušnjo. Celotna funkcija je zasnovana tako, da ločuje prikazne in urejevalne komponente ter omogoča enostavno prilagoditev za dodatne entitete.
 
 **Način uporabe:**<br>
-Ko odpreš zavihek, se ti bodo prikazali vsi podatki izbranega elementa. Z uporabo gumbov se potem lahko premikaš po straneh podatkovne baze. S klikom na edit lahko vsak posamezen element tudi urejaš. S klikom na save se potem spremembe shranijo in podatkovna baza se posodobi.
+Ko se odpre zavihek, se prikažejo vsi podatki izbranega elementa. Z uporabo gumbov se je mogoče premikati po straneh podatkovne baze. S klikom na “Edit” je mogoče vsak posamezen element tudi urejati. S klikom na “Save” se spremembe shranijo in podatkovna baza se posodobi.
+<br>
 
 ## 5. Spletna storitev
-
 **Namen implementacije:**<br>
-Za centraliziran dostop do podatkov. Vse se dogaja prek back-end serverja, kar vodi do lažje preglednosti in organiziranosti.
+Omogoča centraliziran dostop do podatkov. Vse poteka prek back-end strežnika, kar vodi do lažje preglednosti in organiziranosti.
 
 **Način implementacije:**<br>
-Spletna storitev je implementirana s pomočjo API client razreda in knjižnice okhttp3. Funkcije, ki so implementirane v API client pošljejo na naš back-end request za neke informacije, server pa temu pošlje odgovor. Funkcije uporabljajo template, tako da nam vsaka funkcija omogoča uporabo vseh razredov, tako da je koda bolje organizirana in berljiva.
+Spletna storitev je implementirana s pomočjo API client razreda in knjižnice okhttp3. Funkcije, ki so implementirane v API client, pošljejo na back-end request za določene informacije, server pa vrne odgovor. Funkcije uporabljajo template, kar omogoča, da vsaka funkcija podpira vse razrede, s čimer je koda bolje organizirana in berljiva.
 
 **Način uporabe:**<br>
-Count, get, insert in update funkcije se uporabljajo kjer koli se zahtevajo podatki iz podatkovne baze. Ko je potrebna interakcija s podatkovno bazo, se pokliče primerna funkcija za request na back-end, kjer se potem izvede logika za pridobivanje podatkov iz podatkovne baze. Ti podatki se potem prikažejo na dodeljenih mestih v programu.
+Count, get, insert in update funkcije se uporabljajo povsod, kjer so zahtevani podatki iz podatkovne baze. Ko je potrebna interakcija s podatkovno bazo, se pokliče primerna funkcija za request na back-end, kjer se izvede logika za pridobivanje podatkov. Ti podatki se nato prikažejo na dodeljenih mestih v programu.
+<br>
 
 # Sistemska Administracija
 
