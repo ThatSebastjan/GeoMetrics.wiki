@@ -1,4 +1,4 @@
-# GeoMetrics - PROJEKTNE SPECIFIKACIJE
+# GeoMetrics - Projektne specifikacije
 
 ## Kaj je GeoMetrics?
 
