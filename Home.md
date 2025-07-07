@@ -12,10 +12,10 @@
 
 ## Opis rešitve
 
-Naša rešitev sestoji iz: **(TODO VSE TEHNOLOGIJE NASTEJ)**
-* Zalednih sotritev 
-* Čelnega dela
-* Namizne aplikacije
+Naša rešitev sestoji iz:
+* _**Zalednih storitev**_ zgrajena na [ExpressJS](https://expressjs.com/). Za odbelavo geografskih podatkov uporablja knjižnico [Turf](https://turfjs.org/). Podatki pa so shranjeni v podatkovni bazi [MongoDB](https://www.mongodb.com/).
+* _**Čelnega dela**_ zgrajenega z [React](https://react.dev/), ki za prikaz zemljevida uporablja [Mapbox](https://www.mapbox.com/). Izvažanje poročil v obliki PDF datoteke smo omogočili s knjižnico [html2pdf](https://ekoopmans.github.io/html2pdf.js/).
+* Jetpack compose _**Namizne aplikacije**_, ki za pridobivanje podatkov s spleta uporabja Kotlin knjižnico [skrape.it](https://github.com/skrapeit/skrape.it) ter knjižnico [okhttp](https://square.github.io/okhttp/) za komunikacijo z zalednim delom
 
 ## Kako rešitev naslavlja uporabnikove potrebe in zagteve?
 
