@@ -2,7 +2,7 @@
 
 ## Prijava v sistem
 
-Uporabnikom, ki ne želijo upravljati z lokalno različico projekta ali dodajati/spreminjati funkcionalnosti, je na [tej povezavi (TODO URL)](http://example.com) na voljo najnovejša produkcijska različica aplikacije.
+Uporabnikom, ki ne želijo upravljati z lokalno različico projekta ali dodajati/spreminjati funkcionalnosti, je na [tej povezavi](http://89.168.88.70:3000) na voljo najnovejša produkcijska različica aplikacije.
 
 Nadaljne informacije za prijavo v aplikacijo in uporabo najdete na [podstrani z primeri uporabe](./Primeri-uporabe#1-uporabniški-računi).
 
