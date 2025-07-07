@@ -385,7 +385,7 @@ Poenastavitev nameščanja in vzpostavitve storitve v izoliranem okolju. To nam 
 
 **Način implementacije:**<br>
 Na navidezni strežnik (VM) sta nameščena Docker in Docker Compose, preko katerih se celotna aplikacija zažene v ločenih kontejnerjih za frontend in backend del. S tem se zagotovi večja prenosljivost, izolacija in dosledno delovanje ne glede na osnovni sistem.
-CI/CD proces je avtomatiziran z uporabo GitHub Actions. Ob vsakem potisku na vejo main, če je bila spremenjena katera koli datoteka v mapi WebApp/frontend ali WebApp/backend, se sproži potek dela (workflow), ki:
+CI/CD proces je avtomatiziran z uporabo GitHub Actions. Ob vsakem potisku na vejo release, če je bila spremenjena katera koli datoteka v mapi WebApp/frontend ali WebApp/backend, se sproži potek dela (workflow), ki:
 -	preveri spremembe v frontend/backend delu,
 -	po potrebi zgradi novo različico kontejnerja za ustrezni del aplikacije,
 -	ter sliko naloži na Docker Hub (glede na platformo linux/arm64).
@@ -393,7 +393,7 @@ CI/CD proces je avtomatiziran z uporabo GitHub Actions. Ob vsakem potisku na vej
 Vse občutljive informacije, kot so dostopni podatki do Docker Huba in API ključi, so varno shranjeni v GitHub Secrets.
 
 **Način uporabe:**<br>
-Kot administrator poskrbim, da se ko razvijalec potisne kode na vejo main samodejno sproži CI/CD proces preko GitHub Actions.
+Kot administrator poskrbim, da se ko razvijalec potisne kode na vejo release samodejno sproži CI/CD proces preko GitHub Actions.
 Ta delovni tok preveri, ali je prišlo do sprememb v mapi frontend ali backend. Če jih zazna, zgradi ustrezno Docker sliko.
 Slika se po uspešni gradnji naloži na Docker Hub, v repozitorij uporabnika, definiranega v GitHub Secrets
 Po zaključku procesa se sproži webhook obvestilo (npr. za potrebe spremljanja ali dodatne avtomatizacije), ki na ciljnem strežniku sproži prenos in vzpostavitev storitve z uporabo ukaza docker pull in ustrezne docker-compose.yml konfiguracije.
